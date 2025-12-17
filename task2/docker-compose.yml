@@ -1,0 +1,15 @@
+services:
+  jupyter:
+    image: quay.io/jupyter/base-notebook
+    ports:
+      - "9192:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work
+    # Устанавливаем библиотеки ПЕРЕД запуском, но не ломаем команду запуска
+    command: >
+      sh -c "
+      echo 'Устанавливаем библиотеки...' &&
+      pip install --quiet -r /home/jovyan/work/requirements.txt &&
+      echo 'Запускаем Jupyter...' &&
+      exec start-notebook.sh --NotebookApp.token='1234'
+      "

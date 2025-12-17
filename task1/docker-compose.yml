@@ -1,0 +1,7 @@
+services:
+  jupyter:
+    image: quay.io/jupyter/base-notebook
+    ports:
+      - "9191:8888"
+    volumes:
+      - ./notebooks:/home/jovyan/work
